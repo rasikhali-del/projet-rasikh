@@ -1,0 +1,137 @@
+/* Card Component Styles */
+
+:root {
+  --card-bg: #ffffff;
+  --card-border: #e5e7eb;
+  --card-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  --card-shadow-elevated: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  --card-shadow-hover: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+  --card-radius: 0.5rem;
+}
+
+.card {
+  background-color: var(--card-bg);
+  border-radius: var(--card-radius);
+  transition: all 0.3s ease-in-out;
+}
+
+/* Card Variants */
+.card--default {
+  border: 1px solid var(--card-border);
+  box-shadow: var(--card-shadow);
+}
+
+.card--elevated {
+  box-shadow: var(--card-shadow-elevated);
+}
+
+.card--outlined {
+  border: 2px solid var(--card-border);
+  background-color: transparent;
+}
+
+.card--flat {
+  background-color: #f9fafb;
+  border: 1px solid var(--card-border);
+}
+
+/* Card States */
+.card--hoverable:hover {
+  box-shadow: var(--card-shadow-hover);
+  transform: translateY(-2px);
+}
+
+.card--clickable {
+  cursor: pointer;
+}
+
+.card--clickable:hover {
+  box-shadow: var(--card-shadow-hover);
+  transform: translateY(-2px);
+}
+
+.card--clickable:active {
+  transform: translateY(0);
+}
+
+/* Card Padding */
+.card--padding-none {
+  padding: 0;
+}
+
+.card--padding-sm {
+  padding: 0.75rem;
+}
+
+.card--padding-md {
+  padding: 1.5rem;
+}
+
+.card--padding-lg {
+  padding: 2rem;
+}
+
+/* Card Sections */
+.card__header {
+  border-bottom: 1px solid var(--card-border);
+  padding: 1.5rem;
+  font-weight: 600;
+  font-size: 1.125rem;
+  line-height: 1.5;
+  margin: -1.5rem -1.5rem 0 -1.5rem;
+  padding-bottom: 1rem;
+}
+
+.card--padding-sm .card__header {
+  margin: -0.75rem -0.75rem 0 -0.75rem;
+  padding: 0.75rem;
+  padding-bottom: 0.5rem;
+}
+
+.card--padding-lg .card__header {
+  margin: -2rem -2rem 0 -2rem;
+  padding: 2rem;
+  padding-bottom: 1.5rem;
+}
+
+.card__body {
+  padding: 0;
+}
+
+.card__footer {
+  border-top: 1px solid var(--card-border);
+  padding: 1rem 1.5rem;
+  margin: 1rem -1.5rem -1.5rem -1.5rem;
+  display: flex;
+  gap: 1rem;
+  justify-content: flex-end;
+}
+
+.card--padding-sm .card__footer {
+  padding: 0.5rem 0.75rem;
+  margin: 0.75rem -0.75rem -0.75rem -0.75rem;
+}
+
+.card--padding-lg .card__footer {
+  padding: 1.5rem 2rem;
+  margin: 1.5rem -2rem -2rem -2rem;
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --card-bg: #1f2937;
+    --card-border: #374151;
+    --card-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+    --card-shadow-elevated: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+    --card-shadow-hover: 0 20px 25px -5px rgba(0, 0, 0, 0.3);
+  }
+
+  .card--flat {
+    background-color: #111827;
+  }
+
+  .card--outlined {
+    background-color: transparent;
+  }
+}
